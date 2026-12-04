@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>NOVAIR — مطور ويب محترف</title>
+    <meta name="description" content="NOVAIR — مطور ويب محترف بخبرة 5 سنوات، أكثر من 150 عميلًا وأكثر من 200 موقع ومشروع ويب." />
+    <meta property="og:title" content="NOVAIR — مطور ويب محترف" />
+    <meta property="og:description" content="تطوير المواقع الاحترافية، تطبيقات الويب، التجارب التفاعلية، والحلول الرقمية المخصصة." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;500;600;700;800&family=Marcellus&display=swap" rel="stylesheet" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body {
+        width: 100%; height: 100dvh; margin: 0; padding: 0;
+        overflow: hidden; background: #0d1420; color: #fff;
+        font-family: "Cairo", sans-serif;
+        -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+        user-select: none;
+      }
+      button, input, select, textarea { font-family: inherit; }
+      a { color: inherit; text-decoration: none; }
+      .font-wordmark { font-family: "Marcellus", serif; font-weight: 400; }
+      .font-display { font-family: "Amiri", serif; font-weight: 700; }
+      .tabular { font-variant-numeric: tabular-nums; }
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      .liquid-glass {
+        background: linear-gradient(135deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.03) 55%, rgba(255,255,255,.08) 100%);
+        backdrop-filter: blur(18px) saturate(165%); -webkit-backdrop-filter: blur(18px) saturate(165%);
+        border: 1px solid rgba(255,255,255,.25);
+        box-shadow: 0 24px 56px -18px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,255,255,.34), inset 0 -1px 0 rgba(255,255,255,.08);
+      }
+      .liquid-glass-subtle {
+        background: rgba(255,255,255,.06);
+        backdrop-filter: blur(14px) saturate(155%); -webkit-backdrop-filter: blur(14px) saturate(155%);
+        border: 1px solid rgba(255,255,255,.22);
+        box-shadow: 0 12px 30px -12px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.30);
+      }
+      .stage { position: relative; width: 100vw; height: 100dvh; overflow: hidden; background: #0d1420; }
+      #glCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; z-index: 0; }
+      #glCanvas.dragging { cursor: grabbing; }
+      .shade-top { pointer-events: none; position: absolute; top: 0; left: 0; right: 0; height: 22dvh; z-index: 1; background: linear-gradient(to bottom, rgba(6,12,22,.42), rgba(6,12,22,0)); }
+      .shade-bottom { pointer-events: none; position: absolute; bottom: 0; left: 0; right: 0; height: 56dvh; z-index: 1; background: linear-gradient(to top, rgba(4,9,18,.78), rgba(4,9,18,.36) 52%, rgba(4,9,18,0)); }
+      .topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 30; padding: 18px 4.2vw 10px; pointer-events: none; opacity: 0; transform: translateY(-14px); transition: opacity .75s cubic-bezier(.22,1,.36,1), transform .75s cubic-bezier(.22,1,.36,1); }
+      .topbar.entered { opacity: 1; transform: translateY(0); }
+      .topbar-grid { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+      .icon-btn { pointer-events: auto; width: 40px; height: 40px; border-radius: 999px; display: flex; align-items: center; justify-content: center; color: #fff; cursor: pointer; transition: transform .2s, color .2s, border-color .2s; }
+      .icon-btn:hover { transform: scale(1.06); color: #bae6fd; border-color: rgba(186,230,253,.65); }
+      .icon-btn:active { transform: scale(.94); }
+      .wordmark-btn { grid-column: 2; pointer-events: auto; background: transparent; border: 0; padding: 0; color: #fff; cursor: pointer; text-align: center; }
+      .wordmark { font-size: clamp(24px, 2.7vw, 38px); letter-spacing: .22em; padding-left: .22em; line-height: 1; text-shadow: 0 4px 24px rgba(0,0,0,.35); transition: color .2s; }
+      .wordmark-btn:hover .wordmark { color: #bae6fd; }
+      .nav-menu { pointer-events: auto; margin-top: 12px; max-width: 340px; border-radius: 24px; padding: 16px; color: #fff; display: none; flex-direction: column; gap: 12px; transform-origin: top right; animation: menuIn .24s cubic-bezier(.22,1,.36,1) both; }
+      .nav-menu.open { display: flex; }
+      @keyframes menuIn { from { opacity: 0; transform: translateY(-10px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+      .menu-head { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 8px; border-bottom: 1px solid rgba(255,255,255,.15); font-size: 11.5px; }
+      .menu-sections { display: flex; flex-direction: column; gap: 6px; }
+      .menu-sec-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; border-radius: 14px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04); padding: 10px 14px; color: rgba(255,255,255,.88); font-size: 13px; font-weight: 600; cursor: pointer; transition: background .2s, border-color .2s; }
+      .menu-sec-btn:hover { background: rgba(255,255,255,.12); color: #fff; }
+      .menu-sec-btn.active { border-color: rgba(186,230,253,.6); background: rgba(255,255,255,.18); color: #fff; }
+      .menu-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 2px; }
+      .btn-glass { border-radius: 13px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.06); padding: 8px 12px; font-size: 12px; font-weight: 500; color: #fff; cursor: pointer; text-align: center; transition: background .2s; }
+      .btn-glass:hover { background: rgba(255,255,255,.14); }
+      .btn-primary { border: 0; border-radius: 999px; background: #fff; color: #09111e; padding: 8px 18px; font-size: 12.5px; font-weight: 700; cursor: pointer; box-shadow: 0 10px 25px rgba(0,0,0,.25); transition: background .2s, transform .2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+      .btn-primary:hover { background: #bae6fd; transform: scale(1.03); }
+      .btn-primary:active { transform: scale(.96); }
+      .menu-socials { display: flex; align-items: center; justify-content: space-between; padding: 8px 4px 0; border-top: 1px solid rgba(255,255,255,.14); font-size: 11px; color: rgba(255,255,255,.65); }
+      .social-row { display: flex; gap: 8px; }
+      .social-dot { width: 32px; height: 32px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.85); transition: color .2s, border-color .2s; }
+      .social-dot:hover { color: #bae6fd; border-color: rgba(186,230,253,.7); }
+      .hud-bottom { pointer-events: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; padding: 0 14px 14px; display: flex; flex-direction: column; gap: 12px; }
+      .headline-wrap, .panel-wrap { opacity: 0; transform: translateY(20px); transition: opacity .75s cubic-bezier(.22,1,.36,1), transform .75s cubic-bezier(.22,1,.36,1); }
+      .headline-wrap.entered, .panel-wrap.entered { opacity: 1; transform: translateY(0); }
+      .panel-wrap { pointer-events: auto; width: 100%; }
+      .panel-scroll { max-height: 38dvh; overflow-y: auto; }
+      .sky { color: #bae6fd; }
+      .t-shadow { text-shadow: 0 2px 18px rgba(0,0,0,.72); }
+      .kicker { display: flex; align-items: center; gap: 12px; font-size: 11px; font-weight: 600; letter-spacing: .08em; }
+      .kicker-line { width: 26px; height: 1px; background: rgba(186,230,253,.85); }
+      .hero-title { margin: 6px 0 0; font-size: 30px; line-height: 1.08; text-shadow: 0 6px 32px rgba(0,0,0,.55); }
+      .hero-title span { display: block; }
+      .enter-anim { animation: fadeSlideUp .42s cubic-bezier(.22,1,.36,1) both; }
+      @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+      .stats-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; border-top: 1px solid rgba(255,255,255,.15); padding-top: 8px; }
+      .stats-num { font-size: 24px; line-height: 1; }
+      .stats-lbl { margin-top: 4px; font-size: 11.5px; color: rgba(255,255,255,.85); }
+      .srv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 16px; }
+      .srv-tab { background: transparent; border: 0; border-bottom: 2px solid rgba(255,255,255,.2); padding: 0 0 6px; text-align: right; color: rgba(255,255,255,.75); cursor: pointer; transition: all .2s; }
+      .srv-tab:hover { color: #fff; border-bottom-color: rgba(255,255,255,.5); }
+      .srv-tab.active { color: #fff; border-bottom-color: #bae6fd; }
+      .srv-detail { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid rgba(255,255,255,.15); padding-top: 10px; margin-top: 12px; }
+      .proj-list > div { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.15); }
+      .proj-list > div:first-child { padding-top: 0; }
+      .proj-list > div:last-child { border-bottom: 0; padding-bottom: 0; }
+      .proj-thumb { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; border: 1px solid rgba(255,255,255,.25); flex-shrink: 0; }
+      .loader { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; background: rgba(8,16,28,.55); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); transition: opacity .78s cubic-bezier(.22,1,.36,1); }
+      .loader.hide { opacity: 0; pointer-events: none; }
+      .loader-card { border-radius: 28px; padding: 36px 40px; min-width: 260px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+      .loader-bar { margin-top: 16px; width: 180px; height: 2px; border-radius: 999px; background: rgba(255,255,255,.15); overflow: hidden; }
+      .loader-fill { width: 100%; height: 100%; background: linear-gradient(90deg, #fff, #bae6fd, #fff); transform-origin: left; transform: scaleX(.02); transition: transform .12s linear; }
+      .drawer-backdrop { position: fixed; inset: 0; z-index: 40; display: none; align-items: center; justify-content: center; background: rgba(6,13,24,.6); backdrop-filter: blur(12px); padding: 16px; }
+      .drawer-backdrop.open { display: flex; }
+      .drawer-box { width: 100%; max-width: 880px; max-height: 85dvh; overflow-y: auto; border-radius: 26px; padding: 24px; color: #fff; }
+      .drawer-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,.15); }
+      .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 20px; }
+      .grid-4 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+      .glass-card { border-radius: 18px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.18); padding: 18px; }
+      .field { width: 100%; border-radius: 13px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); padding: 10px 14px; color: #fff; font-size: 14px; outline: none; }
+      .field:focus { border-color: #bae6fd; }
+      select.field { background: rgba(13,23,38,.92); }
+      .preview-modal { position: fixed; inset: 0; z-index: 50; width: 100vw; height: 100dvh; display: none; overflow: hidden; background: #0c1422; }
+      .preview-modal.open { display: block; animation: previewIn .28s cubic-bezier(.22,1,.36,1) both; }
+      @keyframes previewIn { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: scale(1); } }
+      .preview-close { position: fixed; top: 16px; left: 16px; z-index: 30; width: 40px; height: 40px; border-radius: 999px; background: rgba(0,0,0,.5); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.3); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+      .preview-iframe { position: relative; z-index: 10; width: 100%; height: 100%; border: 0; background: #fff; display: block; }
+      .preview-cover { pointer-events: none; position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; background: rgba(12,20,34,.7); backdrop-filter: blur(20px); transition: opacity .35s ease; }
+      .preview-cover.done { opacity: 0; }
+      .spinner { width: 28px; height: 28px; border-radius: 999px; border: 2px solid rgba(255,255,255,.25); border-top-color: #bae6fd; animation: spin .8s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @media (min-width: 480px) { .hero-title { font-size: 36px; } }
+      @media (min-width: 640px) { .srv-grid { grid-template-columns: repeat(3, 1fr); } .grid-2 { grid-template-columns: repeat(2, 1fr); } .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+      @media (min-width: 760px) { .topbar { padding: 24px 4.2vw 10px; } .hud-bottom { padding: 0 4.2vw clamp(22px, 4.2dvh, 44px); } .panel-scroll { max-height: 44dvh; } .drawer-box { padding: 34px; } }
+      @media (min-width: 1024px) { .hud-bottom { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 32px; } .panel-wrap { width: min(510px, 47vw); } .hero-title { font-size: clamp(44px, 4.8vw, 78px); } .grid-4 { grid-template-columns: repeat(4, 1fr); } }
+    </style>
+  </head>
+  <body>
+    <main class="stage">
+      <canvas id="glCanvas" aria-label="بورتفوليو NOVAIR التفاعلي"></canvas>
+      <div class="shade-top" aria-hidden="true"></div>
+      <div class="shade-bottom" aria-hidden="true"></div>
+
+      <header id="topbar" class="topbar">
+        <div class="topbar-grid">
+          <div style="display:flex;justify-content:flex-start;">
+            <button id="menuToggle" type="button" class="icon-btn liquid-glass-subtle" aria-expanded="false" aria-label="فتح قائمة الأقسام">
+              <svg id="menuIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="4" y1="7" x2="20" y2="7" />
+                <line x1="4" y1="12" x2="20" y2="12" />
+                <line x1="4" y1="17" x2="20" y2="17" />
+              </svg>
+            </button>
+          </div>
+          <button id="wordmarkBtn" type="button" class="wordmark-btn">
+            <div dir="ltr" class="font-wordmark wordmark">NOVAIR</div>
+          </button>
+          <div></div>
+        </div>
+
+        <nav id="navMenu" class="nav-menu liquid-glass" aria-label="الأقسام">
+          <div class="menu-head">
+            <span class="sky" style="font-weight:600;">الأقسام</span>
+            <span style="color:rgba(255,255,255,.65);">NOVAIR · مطور ويب محترف</span>
+          </div>
+          <div id="menuSections" class="menu-sections"></div>
+          <div class="menu-actions">
+            <button id="openProjectsBtn" type="button" class="btn-glass">كل المشاريع</button>
+            <button id="openContactBtn" type="button" class="btn-primary" style="border-radius:13px;">تواصل معي</button>
+          </div>
+          <div class="menu-socials">
+            <span>الحسابات الرسمية</span>
+            <div class="social-row">
+              <a href="https://www.facebook.com/share/1JBrfz4wYF/" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك NOVAIR" class="social-dot">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8.2h2.7l.4-3.2h-3.1V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.3v2.3H7.5v3.2h2.7V22h3.3z"/></svg>
+              </a>
+              <a href="https://www.instagram.com/novair_waheed?cnvx=MTQzdXJuZXl6NTYxeQ==" target="_blank" rel="noopener noreferrer" aria-label="إنستغرام NOVAIR" class="social-dot">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
+              </a>
+              <a href="https://www.tiktok.com/@novairwaheed983?_r=1&_t=ZS-9Be1jfvyJN6" target="_blank" rel="noopener noreferrer" aria-label="تيك توك NOVAIR" class="social-dot">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 0 0-.8-.1 5.7 5.7 0 1 0 5.7 5.7V9.4a7.3 7.3 0 0 0 4.3 1.4V7.7a4.3 4.3 0 0 1-3.2-1.9z"/></svg>
+              </a>
+            </div>
+          </div>
+        </nav>
+      </header>
+
+      <section class="hud-bottom" aria-label="المحتوى السفلي">
+        <div id="headlineWrap" class="headline-wrap"></div>
+        <aside id="panelWrap" class="panel-wrap" aria-label="محتوى البورتفوليو">
+          <div id="panelScroll" class="panel-scroll no-scrollbar"></div>
+        </aside>
+      </section>
+
+      <div id="drawerModal" class="drawer-backdrop" role="dialog" aria-modal="true">
+        <div class="drawer-box liquid-glass no-scrollbar">
+          <div class="drawer-head">
+            <div>
+              <div dir="ltr" class="font-wordmark" style="font-size:26px;letter-spacing:.18em;line-height:1;">NOVAIR</div>
+              <p id="drawerSubtitle" class="sky" style="margin:8px 0 0;font-size:12px;"></p>
+            </div>
+            <button id="drawerClose" type="button" class="icon-btn" style="width:36px;height:36px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);" aria-label="إغلاق">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 2.5L11.5 11.5M11.5 2.5L2.5 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <div id="drawerBody"></div>
+        </div>
+      </div>
+
+      <div id="previewModal" class="preview-modal" role="dialog" aria-modal="true">
+        <button id="previewClose" type="button" class="preview-close" aria-label="رجوع" title="رجوع">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+        <iframe id="previewIframe" class="preview-iframe" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" referrerpolicy="no-referrer"></iframe>
+        <div id="previewCover" class="preview-cover">
+          <img id="previewCoverImg" alt="" aria-hidden="true" referrerpolicy="no-referrer" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3;transform:scale(1.05);" />
+          <div class="liquid-glass" style="position:relative;z-index:2;border-radius:22px;padding:20px 28px;display:flex;flex-direction:column;align-items:center;gap:12px;">
+            <div class="spinner"></div>
+            <span id="previewCoverTitle" style="font-size:13px;font-weight:600;"></span>
+          </div>
+        </div>
+      </div>
+
+      <div id="loaderOverlay" class="loader">
+        <div class="loader-card liquid-glass">
+          <div dir="ltr" class="font-wordmark" style="font-size:38px;letter-spacing:.22em;padding-left:.22em;line-height:1;text-shadow:0 4px 20px rgba(0,0,0,.35);">NOVAIR</div>
+          <div id="loaderPct" dir="ltr" class="sky tabular" style="margin-top:20px;font-size:26px;font-weight:700;line-height:1;">0%</div>
+          <div class="loader-bar"><div id="loaderFill" class="loader-fill"></div></div>
+        </div>
+      </div>
+    </main>
+
+    <script type="module">
+      const SOURCE_PREFIX = "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/";
+      const QUALITY = { 512: 72, 1024: 80, 2048: 78, 4096: 74 };
+      const CHAPTER_RANGES = [[0, 16], [17, 20], [21, 27], [28, 32]];
+      const FRAMES = [
+        [0,"hf_20261127_103446_39e5a1bc-2fa3-48d5-aca2-a97e1a815f3c.c4e94cc146d2bd7587499732b90e3a48c6e6bf4eda81f4b94c1fbc11d1091133.png",[0.59,1,0]],
+        [0,"hf_20261127_103440_b28d0ac0-0910-4f65-b668-d4bead225635.ae3366e27f4bd0f5691e803b2db940b2de607c9ef66debcc00a132d3439c68eb.png",[0.675,1,0]],
+        [0,"hf_20261127_103431_99a9afa1-01cb-4840-aad7-826a42cbdca4.8d2575e36404ef67ab4c740df8fab43a4ab592e17fa60c5f0c61754a92151584.png",[0.835,1,0]],
+        [0,"hf_20261127_103423_26f27d31-ec6d-43d8-9693-74718fc3dc21.c0e8028a5e1a7932c7d5716afd6e325b214bf37e613ee9d7f902fdcbb1804e27.png"],
+        [0,"hf_20261127_103415_609887b7-dde0-4583-a14b-ba58b7be63c7.449711641320bf42bdb79b0f42f47568b22911a3dcf154028de8af86e34eb3ae.png"],
+        [0,"hf_20261127_103409_1673393f-ca7b-43a8-9cc5-d94b67b36524.f72ce73207e157336b216f5620f437129ee5502d0bc4f8f82c28ac20f49ba471.png",[0.735,0.24,1.05]],
+        [0,"hf_20261127_102504_9eb4d1f7-b5ce-4c86-b953-9b9d9f4c1b26.0bdd8a1a3b8a34791211c38c9187ba9813ba6709dd31009cb92053db315871e8.png"],
+        [0,"hf_20261127_103401_c60a4fd1-b56c-4e70-b4ec-8f8d10eb5e78.6ba8af55c6b59d1142294bddb1b26efc7ab3b08b08db4339f8a65038553bf88e.png"],
+        [0,"hf_20261127_103353_3d928954-7c51-4e5b-b69c-53a088732844.9291bd559803c3f14e9454d749180306ef620f1a8ecdb260d2c3c201a1647d3f.png"],
+        [0,"hf_20261127_103346_2f9425fe-8f9f-4fcc-92c8-ff52e32a0fc5.b2d601c7813d50e33abe2983722ed2d3db7855a5495cd29c62c7b30975826580.png"],
+        [0,"hf_20261127_103341_d3c9bbae-afb7-4858-9d45-0d2966f5a494.77e889da7fa02ef020ce490799f7c168d77b41a7539742dfbf83355dbeee3329.png"],
+        [0,"hf_20261127_103334_00750ec4-99ed-4b5e-a538-550060a67502.041b258acf4a373dfbe53c5ac44a654dcd80383d29c7939abf345519b40901ad.png"],
+        [0,"hf_20261127_103328_5a5f7ff9-f244-4e6d-9875-728ec5388c05.0cb20612a8c336cb197200088b1c3589f7fb6b522fa6355201a35a5516983d1f.png"],
+        [0,"hf_20261127_103321_c14b5a5c-82b6-48a0-89d6-7f84708e7e04.aa8d0acc27b9dae373c13c542bed30a5aaaa5b69332244d10208d0fc60c47c49.png"],
+        [0,"hf_20261127_103315_e3640c3e-4a2e-4e6f-8254-16efdc1ff463.8716d8af271b7f31ae7de1345b2a7df5c90defc08410746e44b3bab85ce1bab1.png"],
+        [0,"hf_20261127_103307_a41621af-980c-4180-9232-e2fd9e3119e0.ed3c1bda28948abd99586c0602520bb8ad8cb91ae00aa2bba1f0ee631ba086dd.png"],
+        [0,"hf_20261127_103302_3256e3b1-c800-4a6c-95ad-eacaedc5b44b.6156a6d7066f14ce859f11559ab80dda1ee8d3b7ddbda19f96d7a60076e9e765.png"],
+        [1,"hf_20261127_103255_4a21f703-5572-4505-aaba-5ab6333c00d9.27ef53e9b4199e349b17d9325b049ee646599e1fd6fa536185a6e09107a7c32a.png"],
+        [1,"hf_20261127_103249_5386266d-8f7e-4c97-94fc-b062cefcfa59.8faffc69f496e4debdd710671edc619532e9d0ffcf0af30af5cb6d4527b1ad4f.png"],
+        [1,"hf_20261127_103243_ad090375-a654-4851-83b4-b26b90eb27a9.c20bc1fa80f64f1ad336ecccdf5310128a82e4bb437c0e94f17d511bcc4e274f.png"],
+        [1,"hf_20261127_103236_99475e3a-d4ab-47ca-9945-f4b21aafe62e.065f0039bffc1ab74730bf462418842af5a34e2fbae61f527a125293107a4569.png"],
+        [2,"hf_20261127_103223_6002d5b4-d51c-450c-87c1-44d5090bc5d4.9bc66429a612d621eb0c41221100b8027d8db0231bfbf6056d632f6ca8e9207c.png"],
+        [2,"hf_20261127_103216_3b404b5b-581b-417d-a05a-26545aa2f8bb.563cae22dc1bdb146848414e5136f84b815a9878b2091c7c6bc916b8740cb5e0.png"],
+        [2,"hf_20261127_103209_4170fd84-8e5c-47c9-b789-1f2d154d103a.f2e0f08b4230f4dbc7b8fc250295c9d88495baaddfd53a725369554cf5bc02b4.png"],
+        [2,"hf_20261127_103203_50a076f1-d8f7-40e4-ab36-0eb82f5fdbc9.116cbbde90a17ede5704100456896343237b0cda7696310feb04d9e04f9975c5.png"],
+        [2,"hf_20261127_103155_bc51a92b-9f5f-4af0-9fc6-84abfc30e1ca.24a7e1cea248c88bd56419b7619ce1db324349720799128b47a9a1898e0b1fa9.png"],
+        [2,"hf_20261127_103149_9c415bc5-709e-42e1-9ad3-5266a1a14cc6.cec9755c9e7b73f9212092dbbc0716c591380b7ea6d1a1d7aed4cff9d0ad6225.png"],
+        [2,"hf_20261127_103140_fce451c0-31d1-43c6-899f-b186b84224e3.b6b486a4dd3f5e09b0985d77506799e516b8871ada3a991c752678b0677158b7.png"],
+        [3,"hf_20261127_103134_58cdac9d-4ee1-404d-9d77-da1eec44a0b5.cfa4454e6b5afeddc7d0ca0f7b2fd783ac703d8846c7531c5803181ab0788e46.png"],
+        [3,"hf_20261127_103127_bb602cee-b9e9-4d89-9923-d93125f25a0b.75fd6e7123b61ba4f43dd4548837cf87a5461c4262b8e910d0c0fc5a32b55060.png"],
+        [3,"hf_20261127_103116_5b7a60c4-e3a1-4f13-82fc-37c5a6da17fd.afd28714cdcf654ce94fcc08e1f121975f0492bdcc64ee5e22f49a1d8c8ed594.png"],
+        [3,"hf_20261127_103107_57e9046f-b610-4bb7-9c04-b3913e47664c.b7fd69581b6795aa6e08d328111a4aa018e06a529704855abd447603fa5b6a41.png"],
+        [3,"hf_20261127_103100_88dafdaa-1c9d-4ecd-a103-c126598e53c1.64513799efced4d90c8377d5a497ba892f84b488a6851ee64127e6a07b6501ae.png"]
+      ].map((r, index) => ({ index, chapterIndex: r[0], filename: r[1], water: r[2] ? { top: r[2][0], halfWidth: r[2][1], widening: r[2][2] } : null }));
+
+      const FRAME_COUNT = FRAMES.length;
+      const getFrameUrl = (frame, size) => `https://images.higgs.ai/?default=1&output=webp&url=${encodeURIComponent(SOURCE_PREFIX + frame.filename)}&w=${size}&q=${QUALITY[size]}`;
+      const wrapIndex = (i) => ((i % FRAME_COUNT) + FRAME_COUNT) % FRAME_COUNT;
+      const ringDistance = (a, b) => { const d = Math.abs(wrapIndex(a) - wrapIndex(b)); return Math.min(d, FRAME_COUNT - d); };
+      const ringSignedOffset = (from, to) => { let d = wrapIndex(to) - wrapIndex(from); if (d > FRAME_COUNT / 2) d -= FRAME_COUNT; if (d < -FRAME_COUNT / 2) d += FRAME_COUNT; return d; };
+
+      const PROFILE = {
+        brand: "NOVAIR",
+        role: "مطور ويب محترف",
+        experience: "5 سنوات في تطوير الويب",
+        clients: "+150 عميلًا",
+        projects: "+200 موقع ومشروع ويب",
+        email: "novairwaheed1@gmail.com",
+        specialization: "تطوير المواقع الاحترافية، تطبيقات الويب، التجارب التفاعلية، والحلول الرقمية المخصصة.",
+        approach: "أكتب وأطوّر المواقع الإلكترونية بنفسي، مع تركيز دقيق على الكود النظيف، التصميم الاحترافي، الأداء السريع، وكفاءة الوظائف.",
+        socials: {
+          facebook: "https://www.facebook.com/share/1JBrfz4wYF/",
+          instagram: "https://www.instagram.com/novair_waheed?cnvx=MTQzdXJuZXl6NTYxeQ==",
+          tiktok: "https://www.tiktok.com/@novairwaheed983?_r=1&_t=ZS-9Be1jfvyJN6"
+        }
+      };
+
+      const ACHIEVEMENTS = [
+        { id: "clients", target: 150, prefix: "+", label: "عميل" },
+        { id: "projects", target: 200, prefix: "+", label: "مشروع ويب" },
+        { id: "experience", target: 5, suffix: "سنوات", label: "خبرة في التطوير" }
+      ];
+
+      const SERVICES = [
+        { id: "landing", number: "01", title: "تطوير صفحات الهبوط", summary: "صفحة تسويقية مركزة بسرعة عالية وتصميم مخصص." },
+        { id: "personal", number: "02", title: "تصميم المواقع الشخصية", summary: "بورتفوليو احترافي يعرض أعمالك وخبراتك بأسلوب راقٍ." },
+        { id: "corporate", number: "03", title: "مواقع الشركات والأعمال", summary: "منصة متكاملة للشركات تعزز الثقة وتجذب العملاء." },
+        { id: "restaurants", number: "04", title: "تصميم مواقع المطاعم", summary: "قائمة طعام رقمية تفاعلية وتجربة طلب وحجز سريعة." },
+        { id: "ecommerce", number: "05", title: "المتاجر الإلكترونية", summary: "متجر إلكتروني متكامل وسلس لإدارة المنتجات والطلبات." },
+        { id: "custom-apps", number: "06", title: "تطبيقات ويب مخصصة", summary: "أنظمة ويب وتجارب تفاعلية مطوّرة خصيصًا لمشروعك." }
+      ];
+
+      const CHAPTERS_AR = [
+        { id: 0, label: "01 · نبذة عن NOVAIR", line1: "نصنع تجارب", line2: "ويب متقنة" },
+        { id: 1, label: "02 · إنجازات NOVAIR", line1: "خمس سنوات", line2: "من الإتقان" },
+        { id: 2, label: "03 · الخدمات", line1: "حلول رقمية", line2: "بجودة فائقة" },
+        { id: 3, label: "04 · مشاريع حقيقية", line1: "أعمال حيّة", line2: "بأعلى جودة" }
+      ];
+
+      const PROJECTS = [
+        { id: "suave-suits", title: "دار البدلات الفاخرة", category: "موقع أزياء رجالية رسمية", description: "واجهة عرض راقية للبدل الرجالية والتفصيل الخاص مع تصفح تفاعلي سلس وتفاصيل دقيقة للقطع.", previewSrc: "https://scroll-suave-studio.lovable.app", coverIndex: 11 },
+        { id: "tete-store", title: "متجر TETE للأزياء", category: "متجر إلكتروني · Streetwear", description: "متجر أزياء عصري يعرض الجواكت والقطع الشبابية بخامات فاخرة وتجربة تصفح وشراء سريعة.", previewSrc: "https://tete-mauve.vercel.app", coverIndex: 13 },
+        { id: "steps-store", title: "متجر STEPS للأزياء", category: "متجر إلكتروني متكامل", description: "متجر ستريت وير تفاعلي بتصميم داكن مع تصفية للمنتجات وتجربة طلب سلسة.", previewSrc: "https://steps-store.lovable.app/?search=false", coverIndex: 26 },
+        { id: "nadara-store", title: "متجر NADARA للنظارات", category: "متجر إلكتروني · نظارات طبية وشمسية", description: "متجر إلكتروني أنيق للنظارات الطبية والشمسية مع اختيار الإطارات ورفع مقاس النظر بسلاسة.", previewSrc: "https://nadarastore.lovable.app", coverIndex: 19 }
+      ].map(p => ({ ...p, coverImage: getFrameUrl(FRAMES[p.coverIndex], 512) }));
+
+      const QUAD_VS = `#version 300 es
+precision highp float;
+const vec2 POS[3] = vec2[3](
+  vec2(-1.0, -1.0),
+  vec2( 3.0, -1.0),
+  vec2(-1.0,  3.0)
+);
+void main() {
+  gl_Position = vec4(POS[gl_VertexID], 0.0, 1.0);
+}
+`;
+
+      const ZOOM_FS = `#version 300 es
+precision highp float;
+out vec4 fragColor;
+uniform vec2 u_resolution;
+uniform float u_baseSide;
+uniform float u_f;
+uniform float u_time;
+uniform float u_motion;
+uniform sampler2D u_texA0;
+uniform sampler2D u_texB0;
+uniform sampler2D u_texA1;
+uniform sampler2D u_texB1;
+uniform sampler2D u_texA2;
+uniform sampler2D u_texB2;
+uniform vec3 u_blend;
+uniform vec3 u_texSizeA;
+uniform vec3 u_texSizeB;
+uniform vec4 u_water0;
+uniform vec4 u_water1;
+uniform vec4 u_water2;
+vec4 sampleSharpened(sampler2D tex, vec2 uv, float texSize, float screenSidePx) {
+  float texelsPerPx = texSize / max(screenSidePx, 1.0);
+  float lod = max(0.0, log2(texelsPerPx) - 0.5);
+  vec4 c = textureLod(tex, uv, lod);
+  float pxPerTexel = screenSidePx / max(texSize, 1.0);
+  if (pxPerTexel > 0.7) {
+    float strength = clamp((pxPerTexel - 0.7) / 1.1, 0.0, 1.0) * 1.4;
+    vec2 stepUv = vec2(1.0 / texSize);
+    vec3 n = textureLod(tex, uv + vec2(0.0, -stepUv.y), lod).rgb;
+    vec3 s = textureLod(tex, uv + vec2(0.0,  stepUv.y), lod).rgb;
+    vec3 e = textureLod(tex, uv + vec2( stepUv.x, 0.0), lod).rgb;
+    vec3 w = textureLod(tex, uv + vec2(-stepUv.x, 0.0), lod).rgb;
+    vec3 avg = 0.25 * (n + s + e + w);
+    vec3 minN = min(c.rgb, min(min(n, s), min(e, w)));
+    vec3 maxN = max(c.rgb, max(max(n, s), max(e, w)));
+    c.rgb = clamp(c.rgb + strength * (c.rgb - avg), minN, maxN);
+  }
+  return c;
+}
+vec4 sampleLayer(
+  sampler2D texA, sampler2D texB, float blend, float texSizeA, float texSizeB,
+  vec2 uv, float screenSidePx, vec4 water
+) {
+  vec2 sampleUv = uv;
+  float glint = 0.0;
+  if (u_motion > 0.5 && water.w > 0.5) {
+    float waterTop = water.x;
+    float halfW = water.y;
+    float widen = water.z;
+    if (uv.y > waterTop) {
+      float d = max(abs(uv.x - 0.5), abs(uv.y - 0.5));
+      float ringFade = smoothstep(0.25, 0.295, d) * (1.0 - smoothstep(0.455, 0.50, d));
+      float topFade = smoothstep(waterTop, waterTop + 0.025, uv.y);
+      float allowedHalfW = halfW + widen * (uv.y - waterTop);
+      float horizFade = 1.0 - smoothstep(max(0.0, allowedHalfW - 0.045), allowedHalfW, abs(uv.x - 0.5));
+      float mask = ringFade * topFade * horizFade;
+      if (mask > 0.001) {
+        float pxUv = 1.0 / max(screenSidePx, 1.0);
+        float depth = (uv.y - waterTop) / max(1.0 - waterTop, 0.001);
+        float freqScale = mix(1.25, 0.72, depth);
+        float w1 = sin(uv.y * 270.0 * freqScale - u_time * 1.15 + sin(uv.x * 42.0 + u_time * 0.42) * 1.4);
+        float w2 = sin(uv.y * 510.0 * freqScale + u_time * 0.85 - uv.x * 26.0);
+        float disp = (w1 * 0.42 + w2 * 0.22) * mask;
+        sampleUv.x += disp * 0.75 * pxUv;
+        sampleUv.y += disp * 0.22 * pxUv;
+        sampleUv = clamp(sampleUv, vec2(0.001), vec2(0.999));
+        float shimmer = pow(max(0.0, sin(uv.y * 340.0 * freqScale - u_time * 1.25 + uv.x * 28.0)), 6.0);
+        glint = shimmer * 0.032 * mask;
+      }
+    }
+  }
+  vec4 colA = sampleSharpened(texA, sampleUv, texSizeA, screenSidePx);
+  vec4 col = colA;
+  if (blend < 0.998) {
+    vec4 colB = sampleSharpened(texB, sampleUv, texSizeB, screenSidePx);
+    col = mix(colB, colA, blend);
+  }
+  if (glint > 0.0001) {
+    float luma = dot(col.rgb, vec3(0.299, 0.587, 0.114));
+    col.rgb += vec3(1.0, 0.91, 0.73) * glint * smoothstep(0.32, 0.85, luma);
+  }
+  return col;
+}
+void main() {
+  vec2 p = vec2(gl_FragCoord.x - 0.5 * u_resolution.x, 0.5 * u_resolution.y - gl_FragCoord.y) / u_baseSide;
+  float scale0 = exp2(u_f);
+  float scale1 = scale0 * 0.5;
+  float scale2 = scale0 * 0.25;
+  float sidePx0 = u_baseSide * scale0;
+  float sidePx1 = u_baseSide * scale1;
+  float sidePx2 = u_baseSide * scale2;
+  vec2 uv2 = 0.5 + p / scale2;
+  float d2 = max(abs(uv2.x - 0.5), abs(uv2.y - 0.5));
+  if (d2 < 0.47) {
+    fragColor = sampleLayer(u_texA2, u_texB2, u_blend.z, u_texSizeA.z, u_texSizeB.z, uv2, sidePx2, u_water2);
+    return;
+  }
+  vec2 uv1 = 0.5 + p / scale1;
+  float d1 = max(abs(uv1.x - 0.5), abs(uv1.y - 0.5));
+  if (d2 < 0.5) {
+    float a2 = 1.0 - smoothstep(0.47, 0.5, d2);
+    vec4 c2 = sampleLayer(u_texA2, u_texB2, u_blend.z, u_texSizeA.z, u_texSizeB.z, uv2, sidePx2, u_water2);
+    vec4 c1 = sampleLayer(u_texA1, u_texB1, u_blend.y, u_texSizeA.y, u_texSizeB.y, uv1, sidePx1, u_water1);
+    fragColor = mix(c1, c2, a2);
+    return;
+  }
+  float edge1 = 0.03 * (1.0 - smoothstep(0.72, 1.0, u_f));
+  float inner1 = 0.5 - edge1;
+  if (d1 < inner1) {
+    fragColor = sampleLayer(u_texA1, u_texB1, u_blend.y, u_texSizeA.y, u_texSizeB.y, uv1, sidePx1, u_water1);
+    return;
+  }
+  vec2 uv0 = 0.5 + p / scale0;
+  if (d1 < 0.5 && edge1 > 0.0001) {
+    float a1 = 1.0 - smoothstep(inner1, 0.5, d1);
+    vec4 c1 = sampleLayer(u_texA1, u_texB1, u_blend.y, u_texSizeA.y, u_texSizeB.y, uv1, sidePx1, u_water1);
+    vec4 c0 = sampleLayer(u_texA0, u_texB0, u_blend.x, u_texSizeA.x, u_texSizeB.x, uv0, sidePx0, u_water0);
+    fragColor = mix(c0, c1, a1);
+    return;
+  }
+  fragColor = sampleLayer(u_texA0, u_texB0, u_blend.x, u_texSizeA.x, u_texSizeB.x, uv0, sidePx0, u_water0);
+}
+`;
+
+      const DOWN_FS = `#version 300 es
+precision highp float;
+out vec4 fragColor;
+uniform sampler2D u_src;
+uniform vec2 u_srcTexelSize;
+uniform vec2 u_dstSize;
+void main() {
+  vec2 uv = gl_FragCoord.xy / u_dstSize;
+  vec2 o = u_srcTexelSize * 0.5;
+  fragColor = (
+    texture(u_src, uv + vec2(-o.x, -o.y)) +
+    texture(u_src, uv + vec2( o.x, -o.y)) +
+    texture(u_src, uv + vec2(-o.x,  o.y)) +
+    texture(u_src, uv + vec2( o.x,  o.y))
+  ) * 0.25;
+}
+`;
+
+      const isPhone = () => /Mobi|iPhone|iPod|Android.*Mobile/i.test(navigator.userAgent) || Math.min(innerWidth, innerHeight) < 540;
+      const clamp = (v, min, max) => v < min ? min : v > max ? max : v;
+
+      function compileShader(gl, type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) || "Shader error");
+        return s;
+      }
+
+      function buildProgram(gl, vsSrc, fsSrc) {
+        const vs = compileShader(gl, gl.VERTEX_SHADER, vsSrc);
+        const fs = compileShader(gl, gl.FRAGMENT_SHADER, fsSrc);
+        const p = gl.createProgram();
+        gl.attachShader(p, vs);
+        gl.attachShader(p, fs);
+        gl.linkProgram(p);
+        gl.deleteShader(vs);
+        gl.deleteShader(fs);
+        if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) || "Link error");
+        return p;
+      }
+
+      class TexturePipeline {
+        constructor(gl) {
+          this.gl = gl;
+          this.maxTex = gl.getParameter(gl.MAX_TEXTURE_SIZE) || 4096;
+          this.pool4096 = [];
+          this.all4096 = new Set();
+          this.active1024 = null;
+          this.activeSharp = new Map();
+          this.queue = [];
+          this.upload = null;
+          this.disposed = false;
+          const fb = gl.createTexture();
+          gl.bindTexture(gl.TEXTURE_2D, fb);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([15, 24, 38, 255]));
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          this.fb = fb;
+          this.states = FRAMES.map(() => ({ t512: null, t1024: null, tSharp: null, sSharp: null, aTex: fb, aSize: 512, pTex: null, pSize: 512, fade: 1 }));
+        }
+        async fetchBmp(url, signal, retries = 1) {
+          let err;
+          for (let i = 0; i <= retries; i++) {
+            try {
+              const r = await fetch(url, { signal });
+              if (!r.ok) throw new Error(r.status);
+              return await createImageBitmap(await r.blob());
+            } catch (e) {
+              if (signal?.aborted) throw e;
+              err = e;
+            }
+          }
+          throw err;
+        }
+        simpleTex(bmp) {
+          const gl = this.gl, t = gl.createTexture();
+          gl.bindTexture(gl.TEXTURE_2D, t);
+          gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, bmp);
+          gl.generateMipmap(gl.TEXTURE_2D);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          return t;
+        }
+        async preloadBase(onProgress) {
+          let done = 0, cursor = 0;
+          onProgress(0, FRAME_COUNT);
+          const ordered = [...FRAMES].sort((a, b) => ringDistance(a.index, 4) - ringDistance(b.index, 4));
+          await Promise.all(Array.from({ length: isPhone() ? 4 : 6 }, async () => {
+            while (cursor < ordered.length && !this.disposed) {
+              const f = ordered[cursor++];
+              try {
+                const bmp = await this.fetchBmp(getFrameUrl(f, 512), undefined, 1);
+                if (this.disposed) { bmp.close(); return; }
+                const tex = this.simpleTex(bmp);
+                bmp.close();
+                const st = this.states[f.index];
+                st.t512 = tex;
+                if (st.aTex === this.fb) { st.aTex = tex; st.aSize = 512; st.fade = 1; }
+              } catch {} finally {
+                done++;
+                onProgress(done, FRAME_COUNT);
+              }
+            }
+          }));
+        }
+        targetSharp(w) { return isPhone() ? 1024 : (w > 1100 && this.maxTex >= 4096) ? 4096 : (w > 560 && this.maxTex >= 2048) ? 2048 : 1024; }
+        promote(idx, tex, size) {
+          const st = this.states[idx];
+          if (st.aTex === tex || (st.aTex !== this.fb && size <= st.aSize)) return;
+          this.releasePrev(st);
+          if (st.aTex && st.aTex !== this.fb) { st.pTex = st.aTex; st.pSize = st.aSize; st.fade = 0; }
+          else { st.pTex = null; st.fade = 1; }
+          st.aTex = tex;
+          st.aSize = size;
+        }
+        releasePrev(st) {
+          const p = st.pTex;
+          if (!p || p === this.fb) { st.pTex = null; return; }
+          if (p !== st.t512 && p !== st.t1024 && p !== st.tSharp) {
+            if (this.all4096.has(p)) { if (!this.pool4096.includes(p)) this.pool4096.push(p); }
+            else this.gl.deleteTexture(p);
+          }
+          st.pTex = null;
+        }
+        bestTex(st) {
+          if (st.tSharp) { st.aTex = st.tSharp; st.aSize = st.sSharp; }
+          else if (st.t1024) { st.aTex = st.t1024; st.aSize = 1024; }
+          else if (st.t512) { st.aTex = st.t512; st.aSize = 512; }
+          else { st.aTex = this.fb; st.aSize = 512; }
+          st.fade = 1;
+        }
+        ensureDownsample() {
+          if (this.dProg) return;
+          const gl = this.gl;
+          this.dProg = buildProgram(gl, QUAD_VS, DOWN_FS);
+          this.dVao = gl.createVertexArray();
+          this.uSrc = gl.getUniformLocation(this.dProg, "u_src");
+          this.uTexel = gl.getUniformLocation(this.dProg, "u_srcTexelSize");
+          this.uDst = gl.getUniformLocation(this.dProg, "u_dstSize");
+          const mk = (sz) => {
+            const t = gl.createTexture();
+            gl.bindTexture(gl.TEXTURE_2D, t);
+            gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, sz, sz);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+            return t;
+          };
+          this.sA = mk(2048);
+          this.sB = mk(1024);
+          this.fboA = gl.createFramebuffer();
+          gl.bindFramebuffer(gl.FRAMEBUFFER, this.fboA);
+          gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, this.sA, 0);
+          this.fboB = gl.createFramebuffer();
+          gl.bindFramebuffer(gl.FRAMEBUFFER, this.fboB);
+          gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, this.sB, 0);
+          gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        }
+        allocImm(size) {
+          const gl = this.gl, t = gl.createTexture();
+          gl.bindTexture(gl.TEXTURE_2D, t);
+          gl.texStorage2D(gl.TEXTURE_2D, size === 4096 ? 13 : 12, gl.RGBA8, size, size);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          return t;
+        }
+        update(dt, kIndex, vel, driftDir, canvasW) {
+          if (this.disposed) return;
+          const dir = vel !== 0 ? Math.sign(vel) : driftDir >= 0 ? 1 : -1;
+          const cur = wrapIndex(kIndex);
+          for (const st of this.states) if (st.fade < 1) { st.fade = Math.min(1, st.fade + dt / .45); if (st.fade >= 1) this.releasePrev(st); }
+          const midRad = isPhone() ? 8 : 13;
+          for (let i = 0; i < FRAME_COUNT; i++) {
+            const dist = ringDistance(i, cur), st = this.states[i];
+            if (st.t1024 && dist > midRad) {
+              const t = st.t1024; st.t1024 = null;
+              if (st.aTex === t) this.bestTex(st);
+              if (st.pTex !== t && st.aTex !== t) this.gl.deleteTexture(t);
+            }
+            if (st.tSharp && dist > (st.sSharp === 2048 ? 6 : 3)) {
+              const t = st.tSharp; st.tSharp = null; st.sSharp = null;
+              if (st.aTex === t) this.bestTex(st);
+              if (st.pTex !== t && st.aTex !== t) {
+                if (this.all4096.has(t)) { if (!this.pool4096.includes(t)) this.pool4096.push(t); }
+                else this.gl.deleteTexture(t);
+              }
+            }
+          }
+          if (!this.active1024) {
+            let best = -1, score = Infinity;
+            const ahead = isPhone() ? 5 : 9, behind = isPhone() ? -3 : -5;
+            for (let i = 0; i < FRAME_COUNT; i++) {
+              if (this.states[i].t1024) continue;
+              const s = ringSignedOffset(cur, i) * dir;
+              if (s >= behind && s <= ahead) { const sc = s >= 0 ? s : Math.abs(s) + .5; if (sc < score) { score = sc; best = i; } }
+            }
+            if (best !== -1) this.dl1024(best);
+          }
+          const sharp = this.targetSharp(canvasW);
+          if ((sharp === 2048 || sharp === 4096) && Math.abs(vel) <= 1.4) {
+            for (const idx of [cur, wrapIndex(cur + dir), wrapIndex(cur + dir * 2), wrapIndex(cur - dir)]) {
+              if (this.activeSharp.size >= 3) break;
+              const st = this.states[idx];
+              if ((st.tSharp && st.sSharp === sharp) || this.activeSharp.has(idx) || this.upload?.idx === idx || this.queue.some(q => q.idx === idx)) continue;
+              this.dlSharp(idx, sharp);
+            }
+          }
+          this.tickUpload(dt, cur);
+        }
+        async dl1024(idx) {
+          const c = new AbortController();
+          this.active1024 = { idx, c };
+          try {
+            const bmp = await this.fetchBmp(getFrameUrl(FRAMES[idx], 1024), c.signal, 1);
+            if (this.disposed || c.signal.aborted) { bmp.close(); return; }
+            const tex = this.simpleTex(bmp);
+            bmp.close();
+            this.states[idx].t1024 = tex;
+            this.promote(idx, tex, 1024);
+          } catch {} finally {
+            if (this.active1024?.idx === idx) this.active1024 = null;
+          }
+        }
+        async dlSharp(idx, size) {
+          const c = new AbortController();
+          this.activeSharp.set(idx, c);
+          try {
+            const bmp = await this.fetchBmp(getFrameUrl(FRAMES[idx], size), c.signal, 0);
+            if (this.disposed || c.signal.aborted) { bmp.close(); return; }
+            this.queue.push({ idx, size, bmp, tex: null, phase: "strips", row: 0, h: size === 4096 ? 128 : 256, band: 0 });
+          } catch {} finally {
+            this.activeSharp.delete(idx);
+          }
+        }
+        tickUpload(dt, cur) {
+          const gl = this.gl;
+          if (!this.upload && this.queue.length) {
+            this.queue.sort((a, b) => ringDistance(a.idx, cur) - ringDistance(b.idx, cur));
+            const n = this.queue[0];
+            let tex = null;
+            if (n.size === 4096) {
+              if (this.pool4096.length) tex = this.pool4096.pop();
+              else if (this.all4096.size < 4) { tex = this.allocImm(4096); this.all4096.add(tex); }
+              else return;
+            } else tex = this.allocImm(2048);
+            this.queue.shift();
+            n.tex = tex;
+            gl.bindTexture(gl.TEXTURE_2D, tex);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_BASE_LEVEL, 0);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAX_LEVEL, n.size === 4096 ? 12 : 11);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+            this.upload = n;
+          }
+          const t = this.upload;
+          if (!t || !t.tex) return;
+          if (t.phase === "strips") {
+            if (!this.stripC) { this.stripC = document.createElement("canvas"); this.stripX = this.stripC.getContext("2d"); }
+            if (this.stripC.width !== t.size || this.stripC.height !== t.h) {
+              this.stripC.width = t.size;
+              this.stripC.height = t.h;
+              this.stripX.globalCompositeOperation = "copy";
+            }
+            gl.bindTexture(gl.TEXTURE_2D, t.tex);
+            gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+            for (let s = 0; s < (dt > .012 ? 2 : 1) && t.row < t.size; s++) {
+              const h = Math.min(t.h, t.size - t.row);
+              this.stripX.drawImage(t.bmp, 0, (t.row / t.size) * t.bmp.height, t.bmp.width, (h / t.size) * t.bmp.height, 0, 0, t.size, h);
+              gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, t.row, t.size, h, gl.RGBA, gl.UNSIGNED_BYTE, this.stripC);
+              t.row += h;
+            }
+            if (t.row >= t.size) { t.bmp.close(); t.phase = "mip1"; }
+            return;
+          }
+          if (t.phase === "mip1") {
+            this.ensureDownsample();
+            const half = t.size >> 1, bh = half >> 2, by = t.band * bh;
+            gl.useProgram(this.dProg);
+            gl.bindVertexArray(this.dVao);
+            gl.bindFramebuffer(gl.FRAMEBUFFER, this.fboA);
+            gl.viewport(0, 0, half, half);
+            gl.enable(gl.SCISSOR_TEST);
+            gl.scissor(0, by, half, bh);
+            gl.activeTexture(gl.TEXTURE0);
+            gl.bindTexture(gl.TEXTURE_2D, t.tex);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAX_LEVEL, 0);
+            gl.uniform1i(this.uSrc, 0);
+            gl.uniform2f(this.uTexel, 1 / t.size, 1 / t.size);
+            gl.uniform2f(this.uDst, half, half);
+            gl.drawArrays(gl.TRIANGLES, 0, 3);
+            gl.disable(gl.SCISSOR_TEST);
+            gl.bindTexture(gl.TEXTURE_2D, t.tex);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAX_LEVEL, t.size === 4096 ? 12 : 11);
+            gl.copyTexSubImage2D(gl.TEXTURE_2D, 1, 0, by, 0, by, half, bh);
+            gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+            if (++t.band >= 4) t.phase = "mipRest";
+            return;
+          }
+          const maxL = t.size === 4096 ? 12 : 11;
+          let srcT = this.sA, srcS = t.size >> 1;
+          gl.useProgram(this.dProg);
+          gl.bindVertexArray(this.dVao);
+          for (let l = 2; l <= maxL; l++) {
+            const dstS = Math.max(1, srcS >> 1), useB = l % 2 === 0;
+            gl.bindFramebuffer(gl.FRAMEBUFFER, useB ? this.fboB : this.fboA);
+            gl.viewport(0, 0, dstS, dstS);
+            gl.activeTexture(gl.TEXTURE0);
+            gl.bindTexture(gl.TEXTURE_2D, srcT);
+            gl.uniform1i(this.uSrc, 0);
+            gl.uniform2f(this.uTexel, 1 / srcS, 1 / srcS);
+            gl.uniform2f(this.uDst, dstS, dstS);
+            gl.drawArrays(gl.TRIANGLES, 0, 3);
+            gl.bindTexture(gl.TEXTURE_2D, t.tex);
+            gl.copyTexSubImage2D(gl.TEXTURE_2D, l, 0, 0, 0, 0, dstS, dstS);
+            srcT = useB ? this.sB : this.sA;
+            srcS = dstS;
+          }
+          gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+          gl.bindTexture(gl.TEXTURE_2D, t.tex);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_BASE_LEVEL, 0);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAX_LEVEL, maxL);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+          const st = this.states[t.idx];
+          st.tSharp = t.tex;
+          st.sSharp = t.size;
+          this.promote(t.idx, t.tex, t.size);
+          this.upload = null;
+        }
+        binding(idx) {
+          const st = this.states[wrapIndex(idx)];
+          return { a: st.aTex || this.fb, b: st.pTex || st.aTex || this.fb, sA: st.aSize, sB: st.pTex ? st.pSize : st.aSize, blend: st.pTex ? st.fade : 1 };
+        }
+        dispose() {
+          this.disposed = true;
+          this.active1024?.c.abort();
+          for (const c of this.activeSharp.values()) c.abort();
+          for (const q of this.queue) q.bmp.close();
+          if (this.upload) this.upload.bmp.close();
+        }
+      }
+
+      class ZoomEngine {
+        constructor(canvas, cb) {
+          this.canvas = canvas;
+          this.cb = cb;
+          this.t = 4.1;
+          this.reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+          this.vel = this.reduced ? 0 : 0.085;
+          this.tVel = this.vel;
+          this.dir = 1;
+          this.paused = false;
+          this.overlay = false;
+          this.glide = null;
+          this.elapsed = 0;
+          this.lastNow = 0;
+          this.raf = null;
+          this.lost = false;
+          this.lastDom = -1;
+          this.lastCh = -1;
+          const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "high-performance" });
+          if (!gl) throw new Error("WebGL 2 غير مدعوم على هذا المتصفح.");
+          this.gl = gl;
+          this.initGL();
+          this.bind();
+          this.resize();
+          this.emit(true);
+        }
+        initGL() {
+          const gl = this.gl;
+          this.prog = buildProgram(gl, QUAD_VS, ZOOM_FS);
+          this.vao = gl.createVertexArray();
+          const u = (n) => gl.getUniformLocation(this.prog, n);
+          this.u = {
+            res: u("u_resolution"), side: u("u_baseSide"), f: u("u_f"), time: u("u_time"), mot: u("u_motion"),
+            a0: u("u_texA0"), b0: u("u_texB0"), a1: u("u_texA1"), b1: u("u_texB1"), a2: u("u_texA2"), b2: u("u_texB2"),
+            blend: u("u_blend"), sA: u("u_texSizeA"), sB: u("u_texSizeB"),
+            w0: u("u_water0"), w1: u("u_water1"), w2: u("u_water2")
+          };
+          this.pipe = new TexturePipeline(gl);
+        }
+        async start() {
+          await this.pipe.preloadBase((a, b) => this.cb.onProgress(a / b));
+          this.started = true;
+          this.lastNow = performance.now();
+          this.frame(this.lastNow);
+          this.cb.onReady();
+          this.loopStart();
+        }
+        loopStart() { if (!this.lost && !this.overlay && this.started && !this.raf) { this.lastNow = performance.now(); this.raf = requestAnimationFrame(this.loop); } }
+        loopStop() { if (this.raf) { cancelAnimationFrame(this.raf); this.raf = null; } }
+        setOverlay(v) { if (this.overlay !== v) { this.overlay = v; v ? this.loopStop() : this.loopStart(); } }
+        push() { this.glide = null; this.dir = 1; this.tVel = clamp(this.tVel + 1.35, -3.2, 3.2); }
+        jump(i) { this.glide = null; this.t = wrapIndex(i) + .05; this.dir = 1; this.vel = this.tVel = this.reduced || this.paused ? 0 : 0.085; this.emit(true); }
+        dive(i) {
+          if (this.reduced) { this.jump(i); return; }
+          const k = Math.floor(this.t);
+          let d = (wrapIndex(i) + .25) - (wrapIndex(k) + (this.t - k));
+          if (d > FRAME_COUNT / 2) d -= FRAME_COUNT;
+          if (d < -FRAME_COUNT / 2) d += FRAME_COUNT;
+          if (Math.abs(d) < .2) { this.glide = null; return; }
+          this.glide = this.t + d;
+          this.dir = d >= 0 ? 1 : -1;
+        }
+        resize = () => {
+          const w = Math.max(1, this.canvas.clientWidth || innerWidth);
+          const h = Math.max(1, this.canvas.clientHeight || innerHeight);
+          let dpr = Math.min(devicePixelRatio || 1, isPhone() ? 1.5 : 2);
+          while (dpr > .5 && w * dpr * h * dpr > 9500000) dpr = Math.round((dpr - .25) * 4) / 4;
+          const pw = Math.round(w * dpr), ph = Math.round(h * dpr);
+          if (this.canvas.width !== pw || this.canvas.height !== ph) { this.canvas.width = pw; this.canvas.height = ph; }
+        };
+        bind() {
+          addEventListener("resize", this.resize);
+          if (typeof ResizeObserver !== "undefined") new ResizeObserver(this.resize).observe(this.canvas);
+          document.addEventListener("visibilitychange", () => document.hidden ? this.loopStop() : this.loopStart());
+          this.canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); this.lost = true; this.loopStop(); });
+          this.canvas.addEventListener("webglcontextrestored", () => {
+            this.lost = false;
+            this.pipe.dispose();
+            this.initGL();
+            this.resize();
+            this.pipe.preloadBase(() => {}).then(() => this.loopStart());
+          });
+          addEventListener("wheel", (e) => {
+            if (this.overlay) return;
+            e.preventDefault();
+            this.glide = null;
+            const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
+            const p = clamp(dy, -240, 240) * 0.002;
+            if (Math.abs(p) > 1e-6) this.dir = Math.sign(p);
+            this.tVel = clamp(this.tVel + p, -3.2, 3.2);
+          }, { passive: false });
+          let pid = null, py = 0;
+          this.canvas.addEventListener("pointerdown", (e) => {
+            if (this.overlay || (e.pointerType === "mouse" && e.button !== 0)) return;
+            this.glide = null;
+            pid = e.pointerId;
+            py = e.clientY;
+            this.canvas.setPointerCapture(pid);
+            this.canvas.classList.add("dragging");
+          });
+          this.canvas.addEventListener("pointermove", (e) => {
+            if (pid !== e.pointerId) return;
+            const p = (py - e.clientY) * 0.0075;
+            py = e.clientY;
+            if (Math.abs(p) > 1e-6) this.dir = Math.sign(p);
+            this.tVel = clamp(this.tVel + p, -3.2, 3.2);
+          });
+          const up = (e) => { if (pid === e.pointerId) { pid = null; this.canvas.classList.remove("dragging"); } };
+          this.canvas.addEventListener("pointerup", up);
+          this.canvas.addEventListener("pointercancel", up);
+          addEventListener("keydown", (e) => {
+            if (this.overlay || /INPUT|TEXTAREA|SELECT/.test(e.target?.tagName)) return;
+            if (e.key === "ArrowDown" || e.key === "ArrowLeft") { e.preventDefault(); this.push(); }
+            else if (e.key === "ArrowUp" || e.key === "ArrowRight") { e.preventDefault(); this.glide = null; this.dir = -1; this.tVel = clamp(this.tVel - 1.35, -3.2, 3.2); }
+            else if (e.key === " ") { e.preventDefault(); this.paused = !this.paused; this.tVel = this.paused ? 0 : this.dir * 0.085; }
+          });
+        }
+        loop = (now) => { this.raf = null; if (this.lost || this.overlay) return; this.frame(now); this.raf = requestAnimationFrame(this.loop); };
+        frame(now) {
+          const dt = clamp((now - this.lastNow) * .001, 0, .05);
+          this.lastNow = now;
+          this.elapsed += dt;
+          const drift = this.reduced || this.paused ? 0 : this.dir * 0.085;
+          if (this.glide !== null) {
+            const d = this.glide - this.t;
+            if (Math.abs(d) < .03) { this.t = this.glide; this.glide = null; this.tVel = drift; }
+            else { this.vel += (clamp(d * 3.8, -4, 4) - this.vel) * (1 - Math.exp(-6.5 * dt)); this.tVel = this.vel; this.t += this.vel * dt; }
+          } else {
+            const rate = Math.abs(this.tVel) > Math.abs(drift) ? 1.15 : .7;
+            this.tVel = clamp(drift + (this.tVel - drift) * Math.exp(-rate * dt), -3.2, 3.2);
+            this.vel += (this.tVel - this.vel) * (1 - Math.exp(-9.5 * dt));
+            this.t += this.vel * dt;
+          }
+          const k = Math.floor(this.t), f = this.t - k;
+          this.pipe.update(dt, k, this.vel, this.dir, this.canvas.width);
+          this.draw(k, f);
+          this.emit(false);
+        }
+        draw(k, f) {
+          const gl = this.gl, w = this.canvas.width, h = this.canvas.height;
+          const i0 = wrapIndex(k), i1 = wrapIndex(k + 1), i2 = wrapIndex(k + 2);
+          const b0 = this.pipe.binding(i0), b1 = this.pipe.binding(i1), b2 = this.pipe.binding(i2);
+          gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+          gl.viewport(0, 0, w, h);
+          gl.useProgram(this.prog);
+          gl.bindVertexArray(this.vao);
+          gl.uniform2f(this.u.res, w, h);
+          gl.uniform1f(this.u.side, Math.max(w, h));
+          gl.uniform1f(this.u.f, f);
+          gl.uniform1f(this.u.time, this.elapsed);
+          gl.uniform1f(this.u.mot, this.reduced ? 0 : 1);
+          [b0.a, b0.b, b1.a, b1.b, b2.a, b2.b].forEach((tx, idx) => { gl.activeTexture(gl.TEXTURE0 + idx); gl.bindTexture(gl.TEXTURE_2D, tx); });
+          gl.uniform1i(this.u.a0, 0); gl.uniform1i(this.u.b0, 1);
+          gl.uniform1i(this.u.a1, 2); gl.uniform1i(this.u.b1, 3);
+          gl.uniform1i(this.u.a2, 4); gl.uniform1i(this.u.b2, 5);
+          gl.uniform3f(this.u.blend, b0.blend, b1.blend, b2.blend);
+          gl.uniform3f(this.u.sA, b0.sA, b1.sA, b2.sA);
+          gl.uniform3f(this.u.sB, b0.sB, b1.sB, b2.sB);
+          const setW = (loc, wt) => gl.uniform4f(loc, wt ? wt.top : 1, wt ? wt.halfWidth : 0, wt ? wt.widening : 0, wt ? 1 : 0);
+          setW(this.u.w0, FRAMES[i0].water);
+          setW(this.u.w1, FRAMES[i1].water);
+          setW(this.u.w2, FRAMES[i2].water);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+        }
+        emit(force) {
+          const dom = wrapIndex(Math.floor(this.t + .5)), ch = FRAMES[dom].chapterIndex;
+          if (!force && dom === this.lastDom && ch === this.lastCh) return;
+          this.lastDom = dom;
+          this.lastCh = ch;
+          this.cb.onFrame({ dominantIndex: dom, chapterIndex: ch });
+        }
+      }
+
+      let chapterIndex = FRAMES[4].chapterIndex, dominantIndex = 4;
+      let activeServiceId = SERVICES[0].id, menuOpen = false, drawerSection = null, preService = SERVICES[2].title;
+      const el = (id) => document.getElementById(id);
+      const canvas = el("glCanvas"), topbar = el("topbar"), headlineWrap = el("headlineWrap"), panelWrap = el("panelWrap"), panelScroll = el("panelScroll");
+      const navMenu = el("navMenu"), menuToggle = el("menuToggle"), menuSections = el("menuSections"), drawerModal = el("drawerModal"), drawerBody = el("drawerBody");
+      const previewModal = el("previewModal"), previewIframe = el("previewIframe"), previewCover = el("previewCover");
+      let engine;
+
+      const syncOverlay = () => engine?.setOverlay(drawerSection !== null || previewModal.classList.contains("open"));
+
+      function renderMenu() {
+        menuSections.innerHTML = CHAPTERS_AR.map((ch, idx) =>
+          `<button type="button" data-ch="${idx}" class="menu-sec-btn ${chapterIndex === idx ? "active" : ""}"><span>${ch.label.replace(/^\d+\s·\s/, "")}</span><span dir="ltr" class="tabular ${chapterIndex === idx ? "sky" : ""}" style="font-size:11px;font-weight:700;opacity:${chapterIndex === idx ? 1 : .55}">0${idx + 1}</span></button>`
+        ).join("");
+        menuSections.querySelectorAll("button").forEach(b => b.onclick = () => {
+          const idx = Number(b.dataset.ch);
+          engine?.dive(idx === 0 ? 4 : CHAPTER_RANGES[idx][0]);
+          setMenu(false);
+        });
+      }
+
+      function setMenu(open) {
+        menuOpen = open;
+        navMenu.classList.toggle("open", open);
+        menuToggle.setAttribute("aria-expanded", String(open));
+        el("menuIcon").innerHTML = open
+          ? `<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>`
+          : `<line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>`;
+      }
+
+      function renderHeadline() {
+        const ch = CHAPTERS_AR[chapterIndex] || CHAPTERS_AR[0];
+        headlineWrap.innerHTML = `<div class="enter-anim"><div class="kicker"><span class="kicker-line"></span><span class="sky t-shadow">${ch.label}</span></div><h1 class="font-display hero-title"><span>${ch.line1}</span><span class="sky">${ch.line2}</span></h1></div>`;
+      }
+
+      function animateCounters() {
+        const nums = panelScroll.querySelectorAll("[data-target]");
+        const dur = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1150;
+        const start = performance.now();
+        const step = (now) => {
+          const p = dur === 0 ? 1 : Math.min(1, (now - start) / dur);
+          const eased = 1 - Math.pow(1 - p, 4);
+          nums.forEach(n => { n.textContent = String(Math.round(Number(n.dataset.target) * eased)); });
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+
+      function renderPanel() {
+        if (chapterIndex === 0) {
+          panelScroll.innerHTML = `<div class="enter-anim" style="display:flex;flex-direction:column;gap:14px;"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;"><div class="t-shadow"><div class="sky" style="font-size:12px;font-weight:600;">${PROFILE.role} · ${PROFILE.experience}</div><p style="margin:6px 0 0;font-size:14px;line-height:1.65;color:rgba(255,255,255,.95);">${PROFILE.specialization}</p></div><button type="button" id="advBtn" class="icon-btn liquid-glass-subtle" style="width:36px;height:36px;flex-shrink:0;" aria-label="التمرير للأمام"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></button></div><div class="stats-3 t-shadow"><div><div dir="ltr" class="font-display stats-num sky">+150</div><div class="stats-lbl">عميل</div></div><div><div dir="ltr" class="font-display stats-num sky">+200</div><div class="stats-lbl">مشروع ويب</div></div><div><div dir="ltr" class="font-display stats-num sky">5</div><div class="stats-lbl">سنوات خبرة</div></div></div><div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;"><button type="button" id="ctaContact" class="btn-primary">تواصل معي</button><span class="t-shadow" style="font-size:11.5px;color:rgba(255,255,255,.8);">مرّر للاستكشاف أو اختر من القائمة ☰</span></div></div>`;
+          el("advBtn").onclick = () => engine?.push();
+          el("ctaContact").onclick = () => openDrawer("contact");
+        } else if (chapterIndex === 1) {
+          panelScroll.innerHTML = `<div class="enter-anim" style="display:flex;flex-direction:column;gap:14px;"><div class="t-shadow" style="display:flex;align-items:center;justify-content:space-between;"><span class="sky" style="font-size:12px;font-weight:600;">إنجازات NOVAIR الموثقة</span><button type="button" id="advBtn" class="icon-btn liquid-glass-subtle" style="width:32px;height:32px;" aria-label="التالي"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></button></div><div class="stats-3 t-shadow" style="border-bottom:1px solid rgba(255,255,255,.15);padding:12px 0;">${ACHIEVEMENTS.map(a => `<div><div style="display:flex;align-items:baseline;gap:4px;line-height:1;"><span dir="ltr" data-target="${a.target}" class="font-display tabular" style="font-size:34px;">0</span>${a.prefix ? `<span class="sky" style="font-size:20px;font-weight:700;">${a.prefix}</span>` : ""}${a.suffix ? `<span class="sky" style="font-size:12.5px;font-weight:600;">${a.suffix}</span>` : ""}</div><div style="margin-top:6px;font-size:12px;color:rgba(255,255,255,.9);">${a.label}</div></div>`).join("")}</div><p class="t-shadow" style="margin:0;font-size:13px;line-height:1.65;color:rgba(255,255,255,.9);">${PROFILE.approach}</p></div>`;
+          el("advBtn").onclick = () => engine?.push();
+          animateCounters();
+        } else if (chapterIndex === 2) {
+          const active = SERVICES.find(s => s.id === activeServiceId) || SERVICES[0];
+          panelScroll.innerHTML = `<div class="enter-anim"><div class="srv-grid">${SERVICES.map(s => `<button type="button" data-srv="${s.id}" class="srv-tab t-shadow ${s.id === active.id ? "active" : ""}"><div class="sky tabular" style="font-size:10.5px;font-weight:700;">${s.number}</div><div style="margin-top:2px;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${s.title}</div></button>`).join("")}</div><div class="srv-detail"><div class="t-shadow" style="flex:1;min-width:200px;"><div style="font-size:14px;font-weight:700;">${active.title}</div><p style="margin:4px 0;font-size:12px;line-height:1.6;color:rgba(255,255,255,.9);">${active.summary}</p><p class="sky" style="margin:0;font-size:11.5px;font-weight:600;">للاستفسار عن السعر، راسلني على الخاص وسأرسل لك العرض المناسب لمشروعك.</p></div><button type="button" id="srvContactBtn" class="btn-primary">تواصل عبر الخاص</button></div></div>`;
+          panelScroll.querySelectorAll("[data-srv]").forEach(b => b.onclick = () => { activeServiceId = b.dataset.srv; renderPanel(); });
+          el("srvContactBtn").onclick = () => { preService = active.title; openDrawer("contact"); };
+        } else {
+          panelScroll.innerHTML = `<div class="enter-anim proj-list">${PROJECTS.map(p => `<div><div style="display:flex;align-items:center;gap:12px;min-width:0;"><img src="${p.coverImage}" alt="${p.title}" loading="lazy" referrerpolicy="no-referrer" class="proj-thumb" /><div class="t-shadow" style="min-width:0;"><div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.title}</div><div class="sky" style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.category}</div></div></div><button type="button" data-prev="${p.id}" class="btn-primary" style="flex-shrink:0;">معاينة</button></div>`).join("")}</div>`;
+          panelScroll.querySelectorAll("[data-prev]").forEach(b => b.onclick = () => openPreview(PROJECTS.find(x => x.id === b.dataset.prev)));
+        }
+      }
+
+      function openDrawer(sec) {
+        drawerSection = sec;
+        el("drawerSubtitle").textContent = sec === "about" ? "نبذة عن المطور والمنهج البرمجي" : sec === "projects" ? "مشاريع NOVAIR" : "تواصل مباشر وحسابات NOVAIR الرسمية";
+        if (sec === "about") {
+          drawerBody.innerHTML = `<div class="grid-2"><div class="glass-card"><div class="sky" style="font-size:12px;font-weight:600;">التخصص والخبرة</div><h3 style="margin:8px 0 0;font-size:18px;">${PROFILE.role} · ${PROFILE.experience}</h3><p style="margin:8px 0 0;font-size:13.5px;color:rgba(255,255,255,.85);">${PROFILE.specialization}</p></div><div class="glass-card"><div class="sky" style="font-size:12px;font-weight:600;">منهج العمل</div><h3 style="margin:8px 0 0;font-size:18px;">كتابة وتطوير الكود ذاتيًا</h3><p style="margin:8px 0 0;font-size:13.5px;color:rgba(255,255,255,.85);">${PROFILE.approach}</p></div></div><div class="grid-2">${CHAPTERS_AR.map((ch, idx) => { const sIdx = CHAPTER_RANGES[idx][0], thumb = getFrameUrl(FRAMES[sIdx], 512), cur = dominantIndex >= CHAPTER_RANGES[idx][0] && dominantIndex <= CHAPTER_RANGES[idx][1]; return `<button type="button" data-jump="${idx === 0 ? 4 : sIdx}" class="glass-card" style="display:flex;align-items:center;gap:14px;text-align:right;color:#fff;cursor:pointer;padding:14px;"><img src="${thumb}" alt="${ch.label}" loading="lazy" referrerpolicy="no-referrer" style="width:56px;height:56px;border-radius:12px;object-fit:cover;flex-shrink:0;" /><div><div class="sky" style="font-size:11px;font-weight:600;">${ch.label}${cur ? " · الحالي" : ""}</div><div style="margin-top:4px;font-size:15px;font-weight:600;">${ch.line1} ${ch.line2}</div></div></button>`; }).join("")}</div>`;
+          drawerBody.querySelectorAll("[data-jump]").forEach(b => b.onclick = () => { engine?.jump(Number(b.dataset.jump)); closeDrawer(); });
+        } else if (sec === "projects") {
+          drawerBody.innerHTML = `<div class="grid-2">${PROJECTS.map(p => `<div class="glass-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;"><div><img src="${p.coverImage}" alt="${p.title}" loading="lazy" referrerpolicy="no-referrer" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;border:1px solid rgba(255,255,255,.15);" /><div class="sky" style="margin-top:10px;font-size:11px;font-weight:600;">${p.category}</div><h3 class="font-display" style="margin:4px 0 0;font-size:20px;">${p.title}</h3><p style="margin:6px 0 0;font-size:12.5px;color:rgba(255,255,255,.8);line-height:1.6;">${p.description}</p></div><button type="button" data-dprev="${p.id}" class="btn-primary" style="width:100%;border-radius:12px;">معاينة</button></div>`).join("")}</div>`;
+          drawerBody.querySelectorAll("[data-dprev]").forEach(b => b.onclick = () => { closeDrawer(); openPreview(PROJECTS.find(x => x.id === b.dataset.dprev)); });
+        } else {
+          drawerBody.innerHTML = `<div style="margin-top:18px;display:flex;flex-direction:column;gap:18px;"><p style="margin:0;font-size:13px;color:rgba(255,255,255,.85);">للاستفسار عن السعر أو بدء مشروع جديد، راسلني على الخاص عبر أي من حساباتي التالية:</p><div class="grid-4"><a href="mailto:${PROFILE.email}" class="glass-card" style="padding:14px;"><div style="font-size:11px;color:rgba(255,255,255,.65);">البريد الإلكتروني</div><div dir="ltr" class="sky" style="margin-top:4px;font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;">${PROFILE.email}</div></a><a href="${PROFILE.socials.facebook}" target="_blank" rel="noopener noreferrer" class="glass-card" style="padding:14px;"><div style="font-size:11px;color:rgba(255,255,255,.65);">فيسبوك</div><div style="margin-top:4px;font-size:13px;font-weight:600;">صفحة NOVAIR الرسمية</div></a><a href="${PROFILE.socials.instagram}" target="_blank" rel="noopener noreferrer" class="glass-card" style="padding:14px;"><div style="font-size:11px;color:rgba(255,255,255,.65);">إنستغرام</div><div dir="ltr" style="margin-top:4px;font-size:13px;font-weight:600;">@novair_waheed</div></a><a href="${PROFILE.socials.tiktok}" target="_blank" rel="noopener noreferrer" class="glass-card" style="padding:14px;"><div style="font-size:11px;color:rgba(255,255,255,.65);">تيك توك</div><div dir="ltr" style="margin-top:4px;font-size:13px;font-weight:600;">@novairwaheed983</div></a></div><form id="contactForm" class="grid-2" style="margin-top:0;"><div><label style="display:block;font-size:11px;color:rgba(255,255,255,.75);margin-bottom:6px;">الاسم الكامل</label><input id="fName" required class="field" placeholder="أدخل اسمك" /></div><div><label style="display:block;font-size:11px;color:rgba(255,255,255,.75);margin-bottom:6px;">البريد الإلكتروني</label><input id="fEmail" type="email" required class="field" placeholder="name@domain.com" /></div><div style="grid-column:1/-1;"><label style="display:block;font-size:11px;color:rgba(255,255,255,.75);margin-bottom:6px;">الخدمة المطلوبة</label><select id="fService" class="field">${SERVICES.map(s => `<option value="${s.title}" ${s.title === preService ? "selected" : ""}>${s.title}</option>`).join("")}</select></div><div style="grid-column:1/-1;"><label style="display:block;font-size:11px;color:rgba(255,255,255,.75);margin-bottom:6px;">تفاصيل المشروع المطلوب</label><textarea id="fNotes" rows="3" class="field" style="resize:none;" placeholder="اكتب نبذة مختصرة عن الموقع أو تطبيق الويب المطلوب"></textarea></div><div style="grid-column:1/-1;display:flex;justify-content:flex-end;"><button type="submit" class="btn-primary" style="padding:10px 26px;">إرسال الطلب</button></div></form></div>`;
+          el("contactForm").onsubmit = (e) => {
+            e.preventDefault();
+            const n = el("fName").value.trim(), em = el("fEmail").value.trim(), sv = el("fService").value, nt = el("fNotes").value;
+            if (!n || !em) return;
+            location.href = `mailto:${PROFILE.email}?subject=${encodeURIComponent("طلب مشروع جديد — " + sv)}&body=${encodeURIComponent(`الاسم: ${n}\nالبريد: ${em}\nالخدمة: ${sv}\nالتفاصيل: ${nt}`)}`;
+          };
+        }
+        drawerModal.classList.add("open");
+        syncOverlay();
+      }
+
+      function closeDrawer() { drawerSection = null; drawerModal.classList.remove("open"); syncOverlay(); }
+
+      let prevTimer;
+      function openPreview(p) {
+        if (!p) return;
+        clearTimeout(prevTimer);
+        el("previewCoverImg").src = p.coverImage;
+        el("previewCoverTitle").textContent = p.title;
+        previewCover.classList.remove("done");
+        previewIframe.title = p.title;
+        previewIframe.src = p.previewSrc;
+        previewModal.classList.add("open");
+        syncOverlay();
+        prevTimer = setTimeout(() => previewCover.classList.add("done"), 1800);
+      }
+
+      function closePreview() {
+        clearTimeout(prevTimer);
+        previewModal.classList.remove("open");
+        previewIframe.src = "about:blank";
+        syncOverlay();
+      }
+
+      previewIframe.onload = () => previewCover.classList.add("done");
+      menuToggle.onclick = () => setMenu(!menuOpen);
+      el("wordmarkBtn").onclick = () => { engine?.dive(4); setMenu(false); };
+      el("openProjectsBtn").onclick = () => { setMenu(false); openDrawer("projects"); };
+      el("openContactBtn").onclick = () => { setMenu(false); openDrawer("contact"); };
+      el("drawerClose").onclick = closeDrawer;
+      drawerModal.onclick = (e) => { if (e.target === drawerModal) closeDrawer(); };
+      el("previewClose").onclick = closePreview;
+      addEventListener("pointerdown", (e) => { if (menuOpen && !topbar.contains(e.target)) setMenu(false); });
+      addEventListener("keydown", (e) => { if (e.key === "Escape") { setMenu(false); closeDrawer(); closePreview(); } });
+
+      let loadTarget = 0, loadCur = 0, isReady = false;
+      function tickLoader(last = performance.now()) {
+        const now = performance.now(), dt = clamp((now - last) * .001, .001, .05);
+        loadCur += (loadTarget - loadCur) * (1 - Math.exp(-(isReady ? 8.5 : 5.5) * dt));
+        if (Math.abs(loadTarget - loadCur) < .15) loadCur = loadTarget;
+        const pct = Math.round(loadCur);
+        el("loaderPct").textContent = pct + "%";
+        el("loaderFill").style.transform = `scaleX(${Math.max(.02, pct / 100)})`;
+        if (isReady && pct >= 100) {
+          el("loaderOverlay").classList.add("hide");
+          setTimeout(() => el("loaderOverlay").remove(), 780);
+          return;
+        }
+        requestAnimationFrame(() => tickLoader(now));
+      }
+      requestAnimationFrame(() => tickLoader());
+
+      try {
+        engine = new ZoomEngine(canvas, {
+          onProgress: (p) => { loadTarget = Math.max(loadTarget, clamp(p, 0, 1) * 96); },
+          onReady: () => {
+            isReady = true;
+            loadTarget = 100;
+            renderMenu();
+            renderHeadline();
+            renderPanel();
+            setTimeout(() => {
+              topbar.classList.add("entered");
+              headlineWrap.classList.add("entered");
+              panelWrap.classList.add("entered");
+            }, 100);
+          },
+          onFrame: (s) => {
+            dominantIndex = s.dominantIndex;
+            if (s.chapterIndex !== chapterIndex) {
+              chapterIndex = s.chapterIndex;
+              renderMenu();
+              renderHeadline();
+              renderPanel();
+            }
+          }
+        });
+        engine.start();
+      } catch (err) {
+        isReady = true;
+        loadTarget = 100;
+        panelScroll.innerHTML = `<p>${err.message}</p>`;
+      }
+    </script>
+  </body>
+</html>
